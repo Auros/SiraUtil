@@ -1,11 +1,14 @@
 ﻿using HMUI;
 using TMPro;
 using UnityEngine;
+using Zenject;
 
 namespace SiraUtil.Submissions
 {
     internal class SiraSubmissionViewController : ViewController
     {
+        private MainMenuViewController _mainMenuViewController = null!;
+
         private CurvedTextMeshPro? _curvedText;
 
         public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
@@ -15,15 +18,15 @@ namespace SiraUtil.Submissions
             {
                 GameObject textGameObject = gameObject;
                 _curvedText = textGameObject.AddComponent<CurvedTextMeshPro>();
-                textGameObject.transform.SetParent(transform);
-                (textGameObject.transform as RectTransform)!.sizeDelta = new Vector2(40f, 100f);
-                (textGameObject.transform as RectTransform)!.anchorMin = new Vector2(0f, 0f);
-                (textGameObject.transform as RectTransform)!.anchorMax = new Vector2(0f, 0f);
-                textGameObject.transform.localPosition = new Vector2(0f, -51f);
-                textGameObject.transform.localScale = Vector3.one;
+
+                RectTransform transform = (RectTransform)textGameObject.transform;
+                transform.SetParent(transform);
+                transform.sizeDelta = new Vector2(-80f, 20f);
+
                 _curvedText.alignment = TextAlignmentOptions.Center;
-                _curvedText.lineSpacing = -45f;
+                _curvedText.font = _mainMenuViewController._soloButton.transform.Find("Text").GetComponent<TextMeshProUGUI>().font;
                 _curvedText.fontSize = 3.5f;
+                _curvedText.lineSpacing = -45f;
                 _curvedText.gameObject.SetActive(false);
             }
         }
@@ -42,6 +45,12 @@ namespace SiraUtil.Submissions
             {
                 _curvedText.text = text;
             }
+        }
+
+        [Inject]
+        internal void Construct(MainMenuViewController mainMenuViewController)
+        {
+            _mainMenuViewController = mainMenuViewController;
         }
     }
 }
