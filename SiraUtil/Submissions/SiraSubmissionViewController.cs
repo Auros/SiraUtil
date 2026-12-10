@@ -20,7 +20,6 @@ namespace SiraUtil.Submissions
                 _curvedText = textGameObject.AddComponent<CurvedTextMeshPro>();
 
                 RectTransform transform = (RectTransform)textGameObject.transform;
-                transform.SetParent(transform);
                 transform.sizeDelta = new Vector2(-80f, 20f);
 
                 _curvedText.alignment = TextAlignmentOptions.Center;
