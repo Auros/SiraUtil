@@ -5,10 +5,12 @@ namespace SiraUtil.Tools.SongControl
     internal class MultiplayerSongControl : ISongControl
     {
         private readonly MultiplayerLocalActivePlayerInGameMenuViewController? _multiplayerLocalActivePlayerInGameMenuViewController;
+        private readonly GameScenesManager _gameScenesManager;
 
-        internal MultiplayerSongControl([InjectOptional] MultiplayerLocalActivePlayerInGameMenuViewController multiplayerLocalActivePlayerInGameMenuViewController)
+        internal MultiplayerSongControl([InjectOptional] MultiplayerLocalActivePlayerInGameMenuViewController multiplayerLocalActivePlayerInGameMenuViewController, GameScenesManager gameScenesManager)
         {
             _multiplayerLocalActivePlayerInGameMenuViewController = multiplayerLocalActivePlayerInGameMenuViewController;
+            _gameScenesManager = gameScenesManager;
         }
 
         public bool IsPaused => _multiplayerLocalActivePlayerInGameMenuViewController != null && _multiplayerLocalActivePlayerInGameMenuViewController.isActiveAndEnabled;
@@ -31,6 +33,11 @@ namespace SiraUtil.Tools.SongControl
 
         public void Quit()
         {
+            if (_gameScenesManager.isInTransition)
+            {
+                return;
+            }
+
             if (_multiplayerLocalActivePlayerInGameMenuViewController != null)
             {
                 _multiplayerLocalActivePlayerInGameMenuViewController.GiveUpButtonPressed();
@@ -39,6 +46,11 @@ namespace SiraUtil.Tools.SongControl
 
         public void Restart()
         {
+            if (_gameScenesManager.isInTransition)
+            {
+                return;
+            }
+
             if (_multiplayerLocalActivePlayerInGameMenuViewController != null)
             {
                 _multiplayerLocalActivePlayerInGameMenuViewController.GiveUpButtonPressed();
