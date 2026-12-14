@@ -58,8 +58,8 @@
         <Reference Include="Unity.InputSystem" />
         <Reference Include="Unity.RenderPipelines.Universal.Runtime" />
         <Reference Include="Unity.TextMeshPro" />
-        <Reference Include="Unity.XR.Management" Publicize="True" />
-        <Reference Include="Unity.XR.OpenXR" Publicize="True" />
+        <Reference Include="Unity.XR.Management" />
+        <Reference Include="Unity.XR.OpenXR" />
         <Reference Include="UnityEngine" />
         <Reference Include="UnityEngine.AnimationModule" />
         <Reference Include="UnityEngine.AudioModule" />
@@ -75,11 +75,11 @@
         <Reference Include="UnityEngine.UnityWebRequestWWWModule" />
         <Reference Include="UnityEngine.VRModule" />
         <Reference Include="Main" Publicize="True" />
-        <Reference Include="HMLib" Publicize="True" />
+        <Reference Include="HMLib" />
         <Reference Include="HMUI" />
         <Reference Include="IPA.Loader" />
         <Reference Include="UnityEngine.XRModule" />
-        <Reference Include="VRUI" Publicize="True" />
+        <Reference Include="VRUI" />
         <Reference Include="Zenject" Publicize="True" />
         <Reference Include="Zenject-usage" />
     </ItemGroup>
