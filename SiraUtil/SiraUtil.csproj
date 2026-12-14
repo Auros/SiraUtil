@@ -6,7 +6,7 @@
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-        <Copyright>Copyright © Auros 2021-2025</Copyright>
+        <Copyright>Copyright © Auros, nicoco007 2021-2026</Copyright>
         <AssemblyName>SiraUtil</AssemblyName>
         <RootNamespace>SiraUtil</RootNamespace>
     </PropertyGroup>
@@ -18,7 +18,7 @@
     <PropertyGroup>
         <PackageId>SiraUtil</PackageId>
         <Title>SiraUtil</Title>
-        <Authors>Auros</Authors>
+        <Authors>Auros, nicoco007</Authors>
         <Version>3.6.0</Version>
         <Description>A powerful utility mod which provides more tools to Beat Saber modders.</Description>
         <GameVersion>1.45.3</GameVersion>
