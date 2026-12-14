@@ -89,11 +89,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.26.0">
+        <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.28.0">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="nicoco007.BeatSaberModdingTools.Tasks" Version="0.1.0">
+        <PackageReference Include="nicoco007.BeatSaberModdingTools.Tasks" Version="0.2.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
