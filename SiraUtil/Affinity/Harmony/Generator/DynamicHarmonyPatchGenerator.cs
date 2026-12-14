@@ -66,9 +66,6 @@ namespace SiraUtil.Affinity.Harmony.Generator
             const string invokeName = "Invoke";
             const string delegateName = "_delegate";
 
-            string typeName = $"_{patch.MethodName}_{affinityMethod.Name}_{Guid.NewGuid().ToString().Replace("-", "_")}";
-            TypeBuilder typeBuilder = _moduleBuilder.DefineType(typeName, TypeAttributes.Public);
-
             Type[]? types = patch.ArgumentTypes;
             ParseSpecialArguments(types, patch.ArgumentVariations);
 
@@ -107,6 +104,10 @@ namespace SiraUtil.Affinity.Harmony.Generator
 
             // Create the delegate used to invoke the affinity instance method.
             Type delegateType = CreateDelegateType(affinityMethod);
+
+            string typeName = $"_{patch.MethodName}_{affinityMethod.Name}_{Guid.NewGuid().ToString().Replace("-", "_")}";
+            TypeBuilder typeBuilder = _moduleBuilder.DefineType(typeName, TypeAttributes.Public);
+
             FieldBuilder affinityDelegate = typeBuilder.DefineField(delegateName, delegateType, FieldAttributes.Public | FieldAttributes.Static);
 
             // Create the method and its parameters.
@@ -136,10 +137,8 @@ namespace SiraUtil.Affinity.Harmony.Generator
 
             ilg.Emit(OpCodes.Ret);
 
-
             // Construct the type and assign the delegate.
             Type finalizedType = typeBuilder.CreateType();
-
 
             MethodInfo constructedPatchMethod = finalizedType.GetMethod(patchName);
             FieldInfo delegateField = finalizedType.GetField(delegateName);
