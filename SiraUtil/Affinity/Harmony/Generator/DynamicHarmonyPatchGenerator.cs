@@ -69,12 +69,10 @@ namespace SiraUtil.Affinity.Harmony.Generator
             Type[]? types = patch.ArgumentTypes;
             ParseSpecialArguments(types, patch.ArgumentVariations);
 
-            Type[]? generics = patch.GenericTypes;
-
             MethodBase? originalMethod = patch.MethodType switch
             {
                 // For a normal method, it'll first check the delcared type for the method. If it can't find it, it'll look to the types in the bases,
-                MethodType.Normal => AccessTools.DeclaredMethod(patch.DeclaringType, patch.MethodName, types, generics) ?? AccessTools.Method(patch.DeclaringType, patch.MethodName, types, generics),
+                MethodType.Normal => AccessTools.DeclaredMethod(patch.DeclaringType, patch.MethodName, types) ?? AccessTools.Method(patch.DeclaringType, patch.MethodName, types),
                 MethodType.Getter => AccessTools.DeclaredPropertyGetter(patch.DeclaringType, patch.MethodName) ?? AccessTools.PropertyGetter(patch.DeclaringType, patch.MethodName),
                 MethodType.Setter => AccessTools.DeclaredPropertySetter(patch.DeclaringType, patch.MethodName) ?? AccessTools.PropertySetter(patch.DeclaringType, patch.MethodName),
                 MethodType.Constructor => AccessTools.DeclaredConstructor(patch.DeclaringType, types, false) ?? AccessTools.Constructor(patch.DeclaringType, types, false),
@@ -95,11 +93,6 @@ namespace SiraUtil.Affinity.Harmony.Generator
             if (originalMethod.DeclaringType != patch.DeclaringType)
             {
                 Plugin.Log.Warn($"'{affinityMethod.FullDescription()}' is patching '{originalMethod.FullDescription()}' but target class is '{patch.DeclaringType.FullDescription()}'. This is deprecated behaviour and will be removed in a future release.");
-            }
-
-            if (originalMethod.IsGenericMethodDefinition)
-            {
-                throw new ArgumentException($"Cannot patch generic method definition '{originalMethod.FullDescription()}'. You must pass generic type arguments when patching generic methods.");
             }
 
             // Create the delegate used to invoke the affinity instance method.
