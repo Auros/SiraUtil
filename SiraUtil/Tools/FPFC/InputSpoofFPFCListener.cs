@@ -2,27 +2,28 @@
 
 namespace SiraUtil.Tools.FPFC
 {
-    internal class InputSpoofFPFCListener : IFPFCListener, IAffinity
+    internal class InputSpoofFPFCListener : IAffinity
     {
-        private bool _active;
+        private readonly IFPFCSettings _fpfcSettings;
+
         private readonly DevicelessVRHelper _devicelessVRHelper = new();
 
-        public void Enabled()
+        internal InputSpoofFPFCListener(IFPFCSettings fpfcSettings)
         {
-            _active = true;
-        }
-
-        public void Disabled()
-        {
-            _active = false;
+            _fpfcSettings = fpfcSettings;
         }
 
         [AffinityPrefix]
         [AffinityPatch(typeof(UnityXRHelper), nameof(IVRPlatformHelper.GetTriggerValue))]
         protected bool GetTriggerValueOverridePatch(ref float __result)
         {
-            __result = _devicelessVRHelper.GetTriggerValue(default);
-            return !_active;
+            if (_fpfcSettings.Enabled)
+            {
+                __result = _devicelessVRHelper.GetTriggerValue(default);
+                return false;
+            }
+
+            return true;
         }
     }
 }
