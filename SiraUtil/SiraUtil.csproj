@@ -30,6 +30,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ConflictsWith Include="Heck" Version="&lt; 1.8.4" />
+    </ItemGroup>
+
+    <ItemGroup>
         <Reference Include="0Harmony" />
         <Reference Include="BeatSaber.BeatmapEditor" Publicize="True" />
         <Reference Include="BeatSaber.Init" />
