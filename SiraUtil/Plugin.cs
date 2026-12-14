@@ -4,6 +4,7 @@ using IPA;
 using IPA.Config.Stores;
 using IPA.Loader;
 using IPA.Utilities.Async;
+using SiraUtil.Affinity;
 #if DEBUG
 using SiraUtil.Affinity.Harmony.Generator;
 #endif
@@ -55,7 +56,7 @@ namespace SiraUtil
             zenjector.Install<SiraCreditsInstaller>(Location.HealthWarning | Location.Credits | Location.StartupError);
 
             zenjector.Mutate<MainCamera, CameraController>();
-            zenjector.Mutate<SmoothCameraController, SmoothCameraListener>();
+            zenjector.Mutate<SmoothCameraController, SmoothCameraListener>(bindTypes: [typeof(IAffinity)]);
             zenjector.Mutate<EditBeatmapNavigationViewController, EditBeatmapNavigationFpfcToggleController>();
 
             zenjector.UseMetadataBinder<Plugin>();

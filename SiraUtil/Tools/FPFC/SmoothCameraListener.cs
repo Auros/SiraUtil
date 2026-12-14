@@ -1,15 +1,15 @@
 ﻿using JetBrains.Annotations;
+using SiraUtil.Affinity;
 using System.ComponentModel;
 using UnityEngine;
 using Zenject;
 
 namespace SiraUtil.Tools.FPFC
 {
-    internal class SmoothCameraListener : MonoBehaviour
+    internal class SmoothCameraListener : MonoBehaviour, IAffinity
     {
         private IFPFCSettings? _fpfcSettings;
         private SmoothCameraController _smoothCameraController = null!;
-        private SmoothCamera _smoothCamera = null!;
 
         [Inject]
         [UsedImplicitly]
@@ -17,7 +17,6 @@ namespace SiraUtil.Tools.FPFC
         {
             _fpfcSettings = fpfcSettings;
             _smoothCameraController = smoothCameraController;
-            _smoothCamera = smoothCameraController._smoothCamera;
         }
 
         protected void OnEnable()
@@ -48,12 +47,19 @@ namespace SiraUtil.Tools.FPFC
         {
             if (_fpfcSettings!.Enabled)
             {
-                _smoothCamera.enabled = false;
+                _smoothCameraController._smoothCamera.enabled = false;
             }
             else
             {
                 _smoothCameraController.ActivateSmoothCameraIfNeeded();
             }
+        }
+
+        [AffinityPatch(typeof(SmoothCamera), nameof(SmoothCamera.OnDisable))]
+        [AffinityPrefix]
+        private void OnSmoothCameraDisable(SmoothCamera __instance)
+        {
+            __instance._xrDisplaySubsystem = XRSubsystemHelper.GetCurrentDisplaySubsystem();
         }
     }
 }
