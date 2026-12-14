@@ -1,6 +1,5 @@
 ﻿using JetBrains.Annotations;
 using SiraUtil.Services;
-using System.Collections.Generic;
 using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -17,7 +16,6 @@ namespace SiraUtil.Tools.FPFC
         private readonly CameraState targetCameraState = new(new Vector3(0, 1.7f, 0), Quaternion.identity);
 
         private IFPFCManager? _fpfcManager;
-        private List<IFPFCListener> _fpfcListeners = null!;
         private IMenuControllerAccessor? _menuControllerAccessor;
 
         private Camera? _camera;
@@ -30,10 +28,9 @@ namespace SiraUtil.Tools.FPFC
 
         [Inject]
         [UsedImplicitly]
-        private void Construct(IFPFCManager fpfcManager, List<IFPFCListener> fpfcListeners, [InjectOptional] IMenuControllerAccessor? menuControllerAccessor)
+        private void Construct(IFPFCManager fpfcManager, [InjectOptional] IMenuControllerAccessor? menuControllerAccessor)
         {
             _fpfcManager = fpfcManager;
-            _fpfcListeners = fpfcListeners;
             _menuControllerAccessor = menuControllerAccessor;
         }
 
@@ -206,11 +203,6 @@ namespace SiraUtil.Tools.FPFC
                 SetControllerEnabled(_menuControllerAccessor.LeftController, false);
                 SetControllerEnabled(_menuControllerAccessor.RightController, false);
             }
-
-            foreach (IFPFCListener listener in _fpfcListeners)
-            {
-                listener.Enabled();
-            }
         }
 
         private void Deactivate()
@@ -234,11 +226,6 @@ namespace SiraUtil.Tools.FPFC
                 {
                     _trackedPoseDriver.enabled = true;
                 }
-            }
-
-            foreach (IFPFCListener listener in _fpfcListeners)
-            {
-                listener.Disabled();
             }
         }
 
