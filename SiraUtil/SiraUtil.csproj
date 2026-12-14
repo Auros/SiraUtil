@@ -58,8 +58,8 @@
         <Reference Include="Unity.InputSystem" />
         <Reference Include="Unity.RenderPipelines.Universal.Runtime" />
         <Reference Include="Unity.TextMeshPro" />
-        <Reference Include="Unity.XR.Management" />
-        <Reference Include="Unity.XR.OpenXR" />
+        <Reference Include="Unity.XR.Management" Publicize="True" />
+        <Reference Include="Unity.XR.OpenXR" Publicize="True" />
         <Reference Include="UnityEngine" />
         <Reference Include="UnityEngine.AnimationModule" />
         <Reference Include="UnityEngine.AudioModule" />
