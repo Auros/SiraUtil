@@ -1,14 +1,17 @@
-﻿using Zenject;
+﻿using SiraUtil.Logging;
+using Zenject;
 
 namespace SiraUtil.Tools.SongControl
 {
     internal class MultiplayerSongControl : ISongControl
     {
+        private readonly SiraLog _logger;
         private readonly MultiplayerLocalActivePlayerInGameMenuViewController? _multiplayerLocalActivePlayerInGameMenuViewController;
         private readonly GameScenesManager _gameScenesManager;
 
-        internal MultiplayerSongControl([InjectOptional] MultiplayerLocalActivePlayerInGameMenuViewController multiplayerLocalActivePlayerInGameMenuViewController, GameScenesManager gameScenesManager)
+        internal MultiplayerSongControl(SiraLog logger, [InjectOptional] MultiplayerLocalActivePlayerInGameMenuViewController multiplayerLocalActivePlayerInGameMenuViewController, GameScenesManager gameScenesManager)
         {
+            _logger = logger;
             _multiplayerLocalActivePlayerInGameMenuViewController = multiplayerLocalActivePlayerInGameMenuViewController;
             _gameScenesManager = gameScenesManager;
         }
@@ -35,6 +38,7 @@ namespace SiraUtil.Tools.SongControl
         {
             if (_gameScenesManager.isInTransition)
             {
+                _logger.Warn("Cannot quit while scene is transitioning.");
                 return;
             }
 
@@ -48,6 +52,7 @@ namespace SiraUtil.Tools.SongControl
         {
             if (_gameScenesManager.isInTransition)
             {
+                _logger.Warn("Cannot restart while scene is transitioning.");
                 return;
             }
 
