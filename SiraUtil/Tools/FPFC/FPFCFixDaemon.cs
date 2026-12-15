@@ -12,13 +12,19 @@ namespace SiraUtil.Tools.FPFC
             _fpfcSettings = fpfcSettings;
         }
 
-        [AffinityPatch(typeof(UnityXRSystemState), nameof(UnityXRSystemState.hasInputFocus), AffinityMethodType.Getter)]
-        protected void ForceInputFocus(ref bool __result)
+        [AffinityPatch(typeof(UnityXRSystemState), nameof(UnityXRSystemState.UpdateUserPresence))]
+        [AffinityPrefix]
+        protected bool ForceUserPresence(UnityXRSystemState __instance)
         {
-            if (_fpfcSettings.Enabled)
+            if (!_fpfcSettings.Enabled)
             {
-                __result = true;
+                return true;
             }
+
+            __instance.SetUserPresence(false);
+            __instance.SetInputFocus(true);
+
+            return false;
         }
 
         [AffinityPatch(typeof(UnityXRHelper), nameof(UnityXRHelper.GetThumbstickValue))]

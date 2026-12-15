@@ -4,8 +4,6 @@ using IPA.Utilities.Async;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq.Expressions;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,13 +14,10 @@ namespace SiraUtil.Tools.FPFC
     internal class FPFCSettingsController : IFPFCManager, IFPFCSettings, IInitializable, IDisposable
     {
         private readonly FPFCOptions _fpfcOptions;
-        private readonly IXRSystemState _xrSystemState;
         private readonly XRHelper _xrHelper;
 
         private readonly InputAction _toggleAction;
         private readonly List<CameraController> _cameraControllers = [];
-
-        private readonly Action<UnityXRSystemState, XRSystemEventType> invokeOnChangeStateEvent;
 
         public bool Ignore { [Obsolete] get; private set; }
         public float FOV => _fpfcOptions.CameraFOV;
@@ -57,19 +52,12 @@ namespace SiraUtil.Tools.FPFC
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public FPFCSettingsController(FPFCOptions fpfcOptions, IXRSystemState xrSystemState, XRHelper xrHelper, CommandLineParserResult commandLineParserResult)
+        public FPFCSettingsController(FPFCOptions fpfcOptions, XRHelper xrHelper, CommandLineParserResult commandLineParserResult)
         {
             _fpfcOptions = fpfcOptions;
-            _xrSystemState = xrSystemState;
             _xrHelper = xrHelper;
             _toggleAction = new InputAction("FPFC Toggle", binding: $"<Keyboard>/{fpfcOptions.ToggleKeyCode}");
             Ignore = !(Enabled = commandLineParserResult.Contains(InitArguments.kFPFCOption));
-
-            MethodInfo invokeAction = typeof(Action<XRSystemEventType>).GetMethod("Invoke");
-            ParameterExpression systemStateParam = Expression.Parameter(typeof(UnityXRSystemState), "xrSystemState");
-            ParameterExpression eventTypeParam = Expression.Parameter(typeof(XRSystemEventType), "xrSystemEventType");
-            MemberExpression eventField = Expression.Field(systemStateParam, "_onChangeStateEvent");
-            invokeOnChangeStateEvent = Expression.Lambda<Action<UnityXRSystemState, XRSystemEventType>>(Expression.IfThen(Expression.Not(Expression.Equal(eventField, Expression.Constant(null))), Expression.Call(eventField, invokeAction, eventTypeParam)), systemStateParam, eventTypeParam).Compile();
         }
 
         public void Initialize()
@@ -156,16 +144,7 @@ namespace SiraUtil.Tools.FPFC
 
         private void Toggle()
         {
-            bool hadInputFocus = _xrSystemState.hasInputFocus;
-
             Enabled = !Enabled;
-
-            bool hasInputFocus = _xrSystemState.hasInputFocus;
-
-            if (hadInputFocus != hasInputFocus && _xrSystemState is UnityXRSystemState unityXRSystemState)
-            {
-                invokeOnChangeStateEvent(unityXRSystemState, hasInputFocus ? XRSystemEventType.InputFocusAcquired : XRSystemEventType.InputFocusLost);
-            }
         }
 
         private void NotifyPropertyChanged([CallerMemberName] string? propertyName = null)
