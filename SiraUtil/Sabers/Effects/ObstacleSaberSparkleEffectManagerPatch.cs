@@ -8,7 +8,7 @@ namespace SiraUtil.Sabers.Effects
     [HarmonyPatch(typeof(ObstacleSaberSparkleEffectManager))]
     internal class ObstacleSaberSparkleEffectManagerPatch
     {
-        private static readonly FieldInfo _sabersField = typeof(ObstacleSaberSparkleEffectManager).GetField("_sabers", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo _sabersField = typeof(ObstacleSaberSparkleEffectManager).GetField(nameof(ObstacleSaberSparkleEffectManager._sabers), BindingFlags.NonPublic | BindingFlags.Instance);
 
         [HarmonyTranspiler]
         [HarmonyPatch(nameof(ObstacleSaberSparkleEffectManager.Update))]

@@ -15,6 +15,6 @@ namespace SiraUtil.Objects.Beatmap.Debris
         /// <param name="chain">Whether to chain this redecoration with others. Every redecoration is now aggregated.
         /// The chain will start if the highest priority object has chaining enabled and will stop once a registration
         /// in the aggregate has chaining disabled.</param>
-        public BurstSliderHeadNoteDebrisLWRegistration(Func<NoteDebris, NoteDebris> redecorateCall, int priority = 0, bool chain = true) : base("_burstSliderHeadNoteDebrisLWPrefab", redecorateCall, priority, chain) { }
+        public BurstSliderHeadNoteDebrisLWRegistration(Func<NoteDebris, NoteDebris> redecorateCall, int priority = 0, bool chain = true) : base(nameof(NoteDebrisPoolInstaller._burstSliderHeadNoteDebrisLWPrefab), redecorateCall, priority, chain) { }
     }
 }
