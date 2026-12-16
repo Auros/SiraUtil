@@ -32,7 +32,7 @@
         <Reference Include="DataModels" />
         <Reference Include="GameplayCore" />
         <Reference Include="Hive.Versioning" />
-        <Reference Include="HMRendering" />
+        <Reference Include="HMRendering" Publicize="True" />
         <Reference Include="netstandard" />
         <Reference Include="Rendering" />
         <Reference Include="SaberTrail" />
@@ -46,7 +46,7 @@
         <Reference Include="UnityEngine.UIElementsModule" />
         <Reference Include="UnityEngine.UIModule" />
         <Reference Include="UnityEngine.VRModule" />
-        <Reference Include="Main" />
+        <Reference Include="Main" Publicize="True" />
         <Reference Include="HMLib" />
         <Reference Include="HMUI" />
         <Reference Include="IPA.Loader" />
@@ -56,6 +56,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="BSIPA.AssemblyPublicizer.MSBuild" Version="0.6.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
         <PackageReference Include="nicoco007.BeatSaberModdingTools.Tasks" Version="0.2.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

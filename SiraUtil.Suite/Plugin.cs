@@ -44,6 +44,8 @@ namespace SiraUtil.Suite
 
             zenjector.Install(Location.Player | Location.Tutorial, Container =>
             {
+                Container.BindInterfacesTo<SpawnDefaultSabersTest>().AsSingle();
+
                 Container.BindInterfacesTo<SpawnFullSaberTest>().AsSingle();
                 Container.BindInstance(SaberModelRegistration.Create<TestSaberModelController>(100));
 
@@ -61,10 +63,12 @@ namespace SiraUtil.Suite
         {
             Log.Info("hii :3");
 
-            GameObject g = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            g.transform.SetParent(before.transform.GetChild(0));
-            g.transform.localPosition = Vector3.zero;
-            g.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+            Transform t = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
+            t.SetParent(before.transform.GetChild(0));
+            t.localPosition = Vector3.zero;
+            t.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+
+            AddToPropertyBlockController(before, t);
 
             return before;
         }
@@ -73,10 +77,12 @@ namespace SiraUtil.Suite
         {
             Log.Info("ASEklsgkjpesrg");
 
-            GameObject g = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            g.transform.SetParent(before.transform.GetChild(0));
-            g.transform.localPosition = Vector3.zero;
-            g.transform.localScale = new Vector3(0.05f, 0.05f, 0.6f);
+            Transform t = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
+            t.SetParent(before.transform.GetChild(0));
+            t.localPosition = Vector3.zero;
+            t.localScale = new Vector3(0.05f, 0.05f, 0.6f);
+
+            AddToPropertyBlockController(before, t);
 
             return before;
         }
@@ -85,12 +91,22 @@ namespace SiraUtil.Suite
         {
             Log.Info("hello");
 
-            GameObject g = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            g.transform.SetParent(before.transform.GetChild(0));
-            g.transform.localPosition = new Vector3(0f, 0f, 0);
-            g.transform.localScale *= 3f;
+            Transform t = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
+            t.transform.SetParent(before.transform.GetChild(0));
+            t.transform.localPosition = new Vector3(0f, 0f, 0);
+            t.transform.localScale *= 3f;
+
+            AddToPropertyBlockController(before, t);
 
             return before;
+        }
+
+        private static void AddToPropertyBlockController(Component before, Transform transform)
+        {
+            MaterialPropertyBlockController controller = before.GetComponentInChildren<MaterialPropertyBlockController>(true);
+            Renderer renderer = transform.GetComponent<Renderer>();
+            renderer.sharedMaterial = controller._renderers[0].sharedMaterial;
+            controller._renderers = [.. controller._renderers, renderer];
         }
     }
 }
