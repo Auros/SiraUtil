@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using IPA.Utilities;
 using SiraUtil.Affinity;
 using System;
 using System.Collections.Generic;
@@ -14,10 +13,6 @@ namespace SiraUtil.Sabers.Effects
         private readonly DiContainer _container;
         private readonly Queue<SiraSaber> _earlySabers = new();
         private ObstacleSaberSparkleEffectManager? _obstacleSaberSparkleEffectManager;
-
-        // TODO: These are both readonly fields. Figure out if there's a way to get around that.
-        private static readonly FieldAccessor<ObstacleSaberSparkleEffectManager, Saber[]>.Accessor Sabers = FieldAccessor<ObstacleSaberSparkleEffectManager, Saber[]>.GetAccessor(nameof(ObstacleSaberSparkleEffectManager._sabers));
-        private static readonly FieldAccessor<ObstacleSaberSparkleEffectManager, ObstacleSaberSparkleEffect[]>.Accessor Effects = FieldAccessor<ObstacleSaberSparkleEffectManager, ObstacleSaberSparkleEffect[]>.GetAccessor(nameof(ObstacleSaberSparkleEffectManager._effects));
 
         public ObstacleSaberSparkleEffectManagerLatch(ColorManager colorManager, SiraSaberFactory siraSaberFactory, DiContainer container)
         {
@@ -51,10 +46,10 @@ namespace SiraUtil.Sabers.Effects
                 return;
             }
 
-            Sabers(ref _obstacleSaberSparkleEffectManager) = Sabers(ref _obstacleSaberSparkleEffectManager).AddToArray(saber);
+            _obstacleSaberSparkleEffectManager._sabers = _obstacleSaberSparkleEffectManager._sabers.AddToArray(saber);
 
             ObstacleSaberSparkleEffect effect = CreateNewObstacleSaberSparkleEffect();
-            Effects(ref _obstacleSaberSparkleEffectManager) = Effects(ref _obstacleSaberSparkleEffectManager).AddToArray(effect);
+            _obstacleSaberSparkleEffectManager._effects = _obstacleSaberSparkleEffectManager._effects.AddToArray(effect);
         }
 
         private ObstacleSaberSparkleEffect CreateNewObstacleSaberSparkleEffect()

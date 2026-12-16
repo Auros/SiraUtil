@@ -39,14 +39,14 @@
         <Reference Include="BeatSaber.Init" />
         <Reference Include="BeatSaber.Multiplayer.Core" />
         <Reference Include="BeatSaber.ViewSystem" Publicize="True" />
-        <Reference Include="BGLib.AppFlow" Publicize="True" />
+        <Reference Include="BGLib.AppFlow" Publicize="True" SkipOverridableMethods="False" />
         <Reference Include="BGLib.DotnetExtension" />
         <Reference Include="BGLib.UnityExtension" />
         <Reference Include="BGNetCore" />
         <Reference Include="Core" />
         <Reference Include="DataModels" />
         <Reference Include="GameInit" />
-        <Reference Include="GameplayCore" />
+        <Reference Include="GameplayCore" Publicize="True" RemoveReadonly="True" />
         <Reference Include="Hive.Versioning" />
         <Reference Include="HMRendering" />
         <Reference Include="Mono.Cecil" />
@@ -66,7 +66,7 @@
         <Reference Include="UnityEngine.CoreModule" />
         <Reference Include="UnityEngine.InputLegacyModule" />
         <Reference Include="UnityEngine.ParticleSystemModule" />
-        <Reference Include="UnityEngine.SpatialTracking" Publicize="True" />
+        <Reference Include="UnityEngine.SpatialTracking" Publicize="True" SkipOverridableMethods="False" />
         <Reference Include="UnityEngine.SubsystemsModule" />
         <Reference Include="UnityEngine.UI" />
         <Reference Include="UnityEngine.UIElementsModule" />
@@ -74,7 +74,7 @@
         <Reference Include="UnityEngine.UnityWebRequestModule" />
         <Reference Include="UnityEngine.UnityWebRequestWWWModule" />
         <Reference Include="UnityEngine.VRModule" />
-        <Reference Include="Main" Publicize="True" />
+        <Reference Include="Main" Publicize="True" RemoveReadonly="True" />
         <Reference Include="HMLib" />
         <Reference Include="HMUI" />
         <Reference Include="IPA.Loader" />
@@ -97,7 +97,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3">
+        <PackageReference Include="BSIPA.AssemblyPublicizer.MSBuild" Version="0.6.0">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>

@@ -1,5 +1,4 @@
-﻿using IPA.Utilities;
-using SiraUtil.Affinity;
+﻿using SiraUtil.Affinity;
 using Zenject;
 
 namespace SiraUtil.Submissions
@@ -38,9 +37,8 @@ namespace SiraUtil.Submissions
                 }
                 else if (_inMission)
                 {
-                    // TODO: These are both readonly fields. Figure out if there's a way to get around that.
-                    ((LevelCompletionResultsBase)__result).SetField(nameof(LevelCompletionResults.levelEndStateType), LevelCompletionResults.LevelEndStateType.Failed);
-                    ((LevelCompletionResultsBase)__result).SetField(nameof(LevelCompletionResults.levelEndAction), LevelCompletionResults.LevelEndAction.None);
+                    __result.levelEndStateType = LevelCompletionResults.LevelEndStateType.Failed;
+                    __result.levelEndAction = LevelCompletionResults.LevelEndAction.None;
                 }
                 __result = new SiraLevelCompletionResults(__result, !_submission.Activated);
             }

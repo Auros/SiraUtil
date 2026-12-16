@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using IPA.Utilities;
 using SiraUtil.Affinity;
 using System;
 using System.Collections.Generic;
@@ -13,12 +12,6 @@ namespace SiraUtil.Sabers.Effects
         private readonly SiraSaberFactory _siraSaberFactory;
         private readonly SaberModelManager _saberModelManager;
         private readonly Queue<SiraSaber> _earlySabers = new();
-
-        // TODO: These are all readonly fields. Figure out if there's a way to get around that.
-        private static readonly FieldAccessor<SaberBurnMarkArea, Saber[]>.Accessor Sabers = FieldAccessor<SaberBurnMarkArea, Saber[]>.GetAccessor(nameof(SaberBurnMarkArea._sabers));
-        private static readonly FieldAccessor<SaberBurnMarkArea, Color[]>.Accessor SaberColors = FieldAccessor<SaberBurnMarkArea, Color[]>.GetAccessor(nameof(SaberBurnMarkArea._saberColors));
-        private static readonly FieldAccessor<SaberBurnMarkArea, Vector2[]>.Accessor PrevBurnMarkPos = FieldAccessor<SaberBurnMarkArea, Vector2[]>.GetAccessor(nameof(SaberBurnMarkArea._prevBurnMarkPos));
-        private static readonly FieldAccessor<SaberBurnMarkArea, bool[]>.Accessor PrevBurnMarkPosValid = FieldAccessor<SaberBurnMarkArea, bool[]>.GetAccessor(nameof(SaberBurnMarkArea._prevBurnMarkPosValid));
 
         public SaberBurnMarkAreaLatch(SiraSaberFactory siraSaberFactory, SaberModelManager saberModelManager)
         {
@@ -57,7 +50,7 @@ namespace SiraUtil.Sabers.Effects
 
             Color.RGBToHSV(color.ColorWithAlpha(1f), out float h, out float s, out float _);
             color = Color.HSVToRGB(h, s, 1f);
-            SaberColors(ref _saberBurnMarkArea)[index] = color;
+            _saberBurnMarkArea._saberColors[index] = color;
         }
 
         public void Dispose()
@@ -74,10 +67,10 @@ namespace SiraUtil.Sabers.Effects
                 return;
             }
 
-            Sabers(ref _saberBurnMarkArea) = _saberBurnMarkArea._sabers.AddToArray(saber);
-            SaberColors(ref _saberBurnMarkArea) = _saberBurnMarkArea._saberColors.AddToArray(_saberModelManager.GetPhysicalSaberColor(saber));
-            PrevBurnMarkPos(ref _saberBurnMarkArea) = _saberBurnMarkArea._prevBurnMarkPos.AddToArray(default);
-            PrevBurnMarkPosValid(ref _saberBurnMarkArea) = _saberBurnMarkArea._prevBurnMarkPosValid.AddToArray(default);
+            _saberBurnMarkArea._sabers = _saberBurnMarkArea._sabers.AddToArray(saber);
+            _saberBurnMarkArea._saberColors = _saberBurnMarkArea._saberColors.AddToArray(_saberModelManager.GetPhysicalSaberColor(saber));
+            _saberBurnMarkArea._prevBurnMarkPos = _saberBurnMarkArea._prevBurnMarkPos.AddToArray(default);
+            _saberBurnMarkArea._prevBurnMarkPosValid = _saberBurnMarkArea._prevBurnMarkPosValid.AddToArray(default);
         }
 
         [AffinityPostfix]
