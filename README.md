@@ -1,4 +1,7 @@
 # SiraUtil
+[![GitHub License](https://img.shields.io/github/license/Auros/SiraUtil?style=flat-square)](https://github.com/Auros/SiraUtil/blob/main/LICENSE)
+[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Auros/SiraUtil/build.yml?style=flat-square)](https://github.com/Auros/SiraUtil/actions/workflows/build.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Auros/SiraUtil?style=flat-square)](https://github.com/Auros/SiraUtil/releases/latest)
 
 SiraUtil is a powerful utility mod which expands the capabilities and provides more tools to Beat Saber modders.
 
